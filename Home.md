@@ -3,6 +3,92 @@
 Development framework for Android platform
 ## UI to Model Parsing
 
+Parse input data from UI to Java Model
+
+**Model** 
+```java
+public class User {
+	
+	private String userId;
+	
+	private String firstName;
+	
+	private String gender;
+	
+	private boolean employee;
+	
+	@CustomUI(ui="txt_age")
+	private int age;
+
+    .....
+}
+```
+
+**Layout**
+```xml
+<RelativeLayout 
+    <EditText
+        android:id="@+id/userId"
+        ... />
+
+    <EditText
+        android:id="@+id/firstName"
+        ... />
+    
+    <Button
+        android:id="@+id/btnSubmit"
+        ... />
+
+    <RadioGroup
+        android:id="@+id/gender"
+        ... >
+
+        <RadioButton
+            android:id="@+id/male"
+            ... />
+
+        <RadioButton
+            android:id="@+id/female"
+            ... />
+    </RadioGroup>
+
+    <CheckBox
+        android:id="@+id/employee"
+        ... />
+
+    <TextView
+        android:id="@+id/txt_age"
+        ... />
+</RelativeLayout>
+```
+
+**Activity / Fragment**
+```java
+public class MainActivity extends Activity {
+
+	
+	@Override
+	protected void onCreate(Bundle savedInstanceState) {
+		super.onCreate(savedInstanceState);
+		setContentView(R.layout.activity_main);
+		
+		UIParser parser = new UIParser(MainActivity.this, User.class);
+		User user = (User) parser.parse();
+		
+		Toast.makeText(MainActivity.this, 
+				"userId : " + user.getUserId() + 
+				" , fname : " + user.getFirstName() +
+				" , gender : " + user.getGender() +
+				" , employee state : " + user.isEmployee() +
+				" , age : " + user.getAge()
+				, Toast.LENGTH_SHORT  ).show();
+		
+	}
+....
+
+}
+```
+
 
 ## Model to UI Parsing
 
