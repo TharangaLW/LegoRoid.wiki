@@ -196,7 +196,7 @@ public class MainActivity extends Activity {
 </manifest>
 ```
 
-**Send Request**
+**Send Request - Basic Value Pair**
 
 ```java
 List<NameValuePair> nameValuePairs = new ArrayList<NameValuePair>();
@@ -215,6 +215,33 @@ legoService.setOnServiceTask(new OnServiceTask() {
      }
 });
 legoService.makeRequest("/user",nameValuePairs, RequestMethod.GET);
+
+```
+
+**Send Request - JSON Object**
+
+```java
+JSONObject request = new JSONObject();
+request.put("driverId",userId);
+request.put("passengerId","t3@gmail.com");
+request.put("date",date);
+request.put("time",time);
+request.put("paymentType",paymentType);
+request.put("route",new JSONArray(routesData).getJSONObject(selectedIndex));
+
+LegoService legoService = new LegoService(getActivity());
+legoService.setOnServiceTask(new OnServiceTask() {
+     @Override
+     public void onBeforeExecute() {
+          ...
+     }
+
+     @Override
+     public void onAfterExecute(JSONObject jsonObject) {
+          ...
+     }
+});
+legoService.makeRequest("/ride/find_matching_rides",request, RequestMethod.POST);
 
 ```
 ## ORM Kit
