@@ -163,7 +163,7 @@ public class MainActivity extends Activity {
 		User user = new User();
 		user.setUserId("u1");
 		user.setFirstName("tharanga");
-		user.setGender("female");
+		user.setGender("male");
 		user.setEmployee(true);
 		user.setAge(10);
 				
