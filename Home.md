@@ -179,7 +179,7 @@ public class MainActivity extends Activity {
 
  
 ## HTTP REST Client
-**Config Server Path in AndroidMenifest.xml**
+**Config the Server Path in AndroidMenifest.xml**
 
 ```xml
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
@@ -194,6 +194,28 @@ public class MainActivity extends Activity {
     </application>
 
 </manifest>
+```
+
+**Send Request**
+
+```java
+List<NameValuePair> nameValuePairs = new ArrayList<NameValuePair>();
+nameValuePairs.add(new BasicNameValuePair("userId", appSession.getUserId()));
+
+LegoService legoService = new LegoService(getActivity());
+legoService.setOnServiceTask(new OnServiceTask() {
+     @Override
+     public void onBeforeExecute() {
+          ...
+     }
+
+     @Override
+     public void onAfterExecute(JSONObject jsonObject) {
+          ...
+     }
+});
+legoService.makeRequest("/user",nameValuePairs, RequestMethod.GET);
+
 ```
 ## ORM Kit
 Coming soon..
