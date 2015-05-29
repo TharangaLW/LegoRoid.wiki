@@ -196,7 +196,7 @@ public class MainActivity extends Activity {
 </manifest>
 ```
 
-**Send Request - Basic Value Pair**
+**Access the Service - send Basic Value Pair**
 
 ```java
 List<NameValuePair> nameValuePairs = new ArrayList<NameValuePair>();
@@ -218,7 +218,7 @@ legoService.makeRequest("/user",nameValuePairs, RequestMethod.GET);
 
 ```
 
-**Send Request - JSON Object**
+**Access the Service - Send JSON Object**
 
 ```java
 JSONObject request = new JSONObject();
