@@ -196,7 +196,7 @@ public class MainActivity extends Activity {
 </manifest>
 ```
 
-**Access the Service - send Basic Value Pair**
+**Access the Service - Send Basic Value Pair**
 
 ```java
 List<NameValuePair> nameValuePairs = new ArrayList<NameValuePair>();
@@ -244,4 +244,3 @@ legoService.makeRequest("/ride/find_matching_rides",request, RequestMethod.POST)
 
 ```
 ## ORM Kit
-Coming soon..
