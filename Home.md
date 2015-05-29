@@ -1,7 +1,7 @@
 # **Welcome to the LegoRoid**
 
 Development framework for Android platform
-## UI to Model Parsing
+## UI to Model Parser
 
 Parse input data from UI to Java Model
 
@@ -90,7 +90,7 @@ public class MainActivity extends Activity {
 ```
 
 
-## Model to UI Parsing
+## Model to UI Parser
 Parse data from Java Model to UI
 
 **Model**
@@ -179,6 +179,21 @@ public class MainActivity extends Activity {
 
  
 ## HTTP REST Client
+**Config Server Path in AndroidMenifest.xml**
 
+```xml
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.cdap.ridetrust" >
+    ...
+    <application>
+
+        <meta-data
+            android:name="server_base_url"
+            android:value="http://server_url" />
+
+    </application>
+
+</manifest>
+```
 ## ORM Kit
 Coming soon..
