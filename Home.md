@@ -222,8 +222,7 @@ legoService.makeRequest("/user",nameValuePairs, RequestMethod.GET);
 
 ```java
 JSONObject request = new JSONObject();
-request.put("driverId",userId);
-request.put("passengerId","t3@gmail.com");
+request.put("passengerId",userId);
 request.put("date",date);
 request.put("time",time);
 request.put("paymentType",paymentType);
